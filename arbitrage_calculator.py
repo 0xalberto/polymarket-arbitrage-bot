@@ -7,7 +7,7 @@ import time
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.DEBUG, filename="log.log", filemode="w",
-                    format="%(asctime)s - %(levelname)s - %(message)s")
+                    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 
 
 def main():
@@ -65,15 +65,14 @@ def main():
 
 
 class MarketsData():
+    # Use querystrings to list the market with various filtering and sorting options
     querystring = {"active":"true", "closed":"false"}
     # Create a class that extracts that from active markets
     def __init__(self, gamma_api_data_url: str):
         self.gamma_api_data_url = gamma_api_data_url
     
     def get_markets(self) -> list[dict[str, list[int]]]:
-        # Export active markets in polymarkets data
-
-        # Use querystrings to list the market with various filtering and sorting options.
+        # Export active markets in polymarkets data.
         response = requests.request("GET", self.gamma_api_data_url, params=self.querystring)
         response = response.text
         response_json = json.loads(response)
